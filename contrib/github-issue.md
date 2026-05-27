@@ -48,7 +48,8 @@ others hit by this. I'm happy to contribute:
 
 1. A short docs page — e.g. `docs/RUNNING_ON_OLD_CPUS.md` — with the diagnosis, the
    fix, and install steps.
-2. A link to a standalone repo with the build recipe + prebuilt wheels as a Release.
+2. A standalone repo with the build recipe + prebuilt wheels as a Release:
+   **https://github.com/ScriptBlock/fs42-bobcat-deps**
 
 I'll also open a separate small PR for an unrelated bug I found while debugging this:
 the `web_render` import handler in `fs42/station_player.py` calls

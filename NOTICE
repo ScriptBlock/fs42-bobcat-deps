@@ -1,0 +1,17 @@
+# Third-party licenses
+
+The build scripts and documentation in this repository are licensed under the MIT
+License (see LICENSE).
+
+The prebuilt wheels distributed via GitHub Releases bundle third-party software under
+their own licenses. If you redistribute those wheels, you must comply with:
+
+- **PySide6** and the bundled **Qt 6** libraries — **LGPL v3** (Qt also offers
+  commercial / GPL terms). The build recipe in this repository (Dockerfile + scripts)
+  provides the means to rebuild and relink Qt/PySide6, as contemplated by the LGPL.
+- **shiboken6** — **LGPL v3**.
+- **NumPy** — **BSD 3-Clause**.
+
+This repository is not affiliated with The Qt Company, the NumPy project, or
+FieldStation42. It only rebuilds their published sources with an x86-64-v1 CPU
+baseline so they run on older processors.

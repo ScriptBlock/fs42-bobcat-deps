@@ -112,8 +112,10 @@ Reproducible compile time on a **20-core x86-64 host** (Ubuntu 24.04):
 
 A clean from-scratch build is **~20–25 min** end-to-end.
 
-* **Session wall-clock** (initial "illegal instruction" diagnosis → working,
-  verified deploy on the target, including several debugging iterations): **≈ 2 hours**
-  (approximate).
-* **Token usage:** _(not self-measurable from inside the session — fill in from
-  Claude Code's `/cost`):_ `<TODO: tokens from /cost>`
+Whole-session effort — initial "illegal instruction" diagnosis → working, verified
+deploy on the target, including several debugging iterations and preparing the
+upstream contributions:
+
+* **Wall-clock:** ~2h 48m · **API compute:** ~56m · **Cost:** ~$21.15
+* **Model:** Claude Opus 4.7 (via Claude Code)
+* **Tokens (Opus 4.7):** ~22.3k input · ~242.4k output · ~24.9M cache read · ~405k cache write
