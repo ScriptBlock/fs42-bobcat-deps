@@ -51,8 +51,8 @@ others hit by this. I'm happy to contribute:
 2. A standalone repo with the build recipe + prebuilt wheels as a Release:
    **https://github.com/ScriptBlock/fs42-bobcat-deps**
 
-I'll also open a separate small PR for an unrelated bug I found while debugging this:
-the `web_render` import handler in `fs42/station_player.py` calls
+I've also opened a separate small PR (#605) for an unrelated bug I found while
+debugging this: the `web_render` import handler in `fs42/station_player.py` calls
 `logging.getLogger().exception("ERROR LOADING PYSIDE", e)`, which raises a
 `TypeError: not all arguments converted during string formatting` (and logs a noisy
 traceback) whenever QtWebEngine isn't installed.
