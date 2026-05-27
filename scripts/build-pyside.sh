@@ -17,6 +17,16 @@ if [ ! -d "$SRC/.git" ]; then
     git clone --depth 1 --branch "$PYSIDE_TAG" https://github.com/PySide/pyside-setup.git "$SRC"
 fi
 
+# Make the standalone packaging tolerant of a qtbase-only build (no Qt Designer
+# plugins). Idempotent: only apply if not already applied.
+PATCH=/work/patches/0001-standalone-skip-missing-designer-plugins.patch
+if [ -f "$PATCH" ] && git -C "$SRC" apply --reverse --check "$PATCH" 2>/dev/null; then
+    echo ">> designer-plugins patch already applied"
+elif [ -f "$PATCH" ]; then
+    echo ">> applying designer-plugins patch"
+    git -C "$SRC" apply "$PATCH"
+fi
+
 # Make our qtbase visible to the build.
 export PATH="$PREFIX/bin:$PATH"
 export LD_LIBRARY_PATH="$PREFIX/lib:${LD_LIBRARY_PATH:-}"
@@ -44,6 +54,7 @@ python setup.py bdist_wheel \
     --module-subset=Core,Gui,Widgets \
     --parallel="$JOBS" \
     --standalone \
+    --no-qt-tools \
     --ignore-git \
     --skip-docs
 

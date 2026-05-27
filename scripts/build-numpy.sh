@@ -16,7 +16,19 @@ pip install -U pip wheel
 export CFLAGS="-march=${MARCH} ${CFLAGS:-}"
 export CXXFLAGS="-march=${MARCH} ${CXXFLAGS:-}"
 
-echo ">> building numpy==${NUMPY_VERSION} from source (march=${MARCH})"
-pip wheel --no-binary numpy "numpy==${NUMPY_VERSION}" -w "$OUT"
+# numpy has its OWN SIMD baseline, independent of CFLAGS. In 2.4.x it defaults to
+# X86_V2 (SSE4.1/4.2) and the `-Dcpu-baseline=` option will NOT go below V2 (it is
+# floored/ignored). The only reliable way to drop the x86-64-v2 requirement for the
+# Bobcat is `-Ddisable-optimization=true`, which turns off numpy's SIMD dispatcher
+# entirely and builds generic (SSE2) code. The chip has no AVX/SSE4.1 to dispatch to,
+# so nothing is lost on this target.
+#
+# Remove any prior wheel first: `pip wheel` SKIPS building when the target wheel
+# already exists in -w, which silently masks rebuilds.
+rm -f "$OUT"/numpy-*.whl
+echo ">> building numpy==${NUMPY_VERSION} from source (march=${MARCH}, SIMD dispatcher disabled)"
+pip wheel --no-binary numpy --no-cache-dir \
+    --config-settings=setup-args=-Ddisable-optimization=true \
+    "numpy==${NUMPY_VERSION}" -w "$OUT"
 
 ls -l "$OUT"/numpy-*.whl

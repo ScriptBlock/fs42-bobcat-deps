@@ -47,6 +47,15 @@ now-playing / NFO overlays (Qt Widgets), and the classic tkinter guide all work
 without it, and FieldStation degrades web rendering gracefully when the modules
 are absent.
 
+**numpy note:** numpy has its *own* SIMD baseline, independent of `-march`. In
+2.4.x it defaults to **X86_V2** and the `-Dcpu-baseline=` meson option will not go
+below v2 (verified: it's floored/ignored). The reliable lever is
+`-Ddisable-optimization=true`, which turns numpy's SIMD dispatcher off and builds
+generic (SSE2) code with no x86-64-v2 requirement. The Bobcat has no AVX/SSE4.1 to
+dispatch to, so this loses nothing on the target. (Also beware: `pip wheel` silently
+skips building when the target wheel already exists in `-w` — the scripts delete the
+prior wheel first.)
+
 Versions are pinned to match the existing venv so the rest of the install is
 undisturbed:
 

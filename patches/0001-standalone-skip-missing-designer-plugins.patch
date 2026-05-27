@@ -1,0 +1,12 @@
+diff --git a/build_scripts/platforms/linux.py b/build_scripts/platforms/linux.py
+index 32ad9da..464a8ca 100644
+--- a/build_scripts/platforms/linux.py
++++ b/build_scripts/platforms/linux.py
+@@ -101,6 +101,7 @@ def prepare_standalone_package_linux(pyside_build, _vars, cross_build=False, is_
+                     plugins_target / "designer",
+                     _filter=["*.so"],
+                     recursive=False,
++                    force=False,
+                     _vars=_vars)
+ 
+         copied_plugins = pyside_build.get_shared_libraries_in_path_recursively(

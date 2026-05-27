@@ -25,6 +25,10 @@ export CXXFLAGS="-march=${MARCH} ${CXXFLAGS:-}"
 rm -rf "$BUILD"; mkdir -p "$BUILD"; cd "$BUILD"
 
 echo ">> configuring qtbase (march=${MARCH}) -> ${PREFIX}"
+# Use Qt's *vendored* third-party libraries (compiled with our btver1 flags) so the
+# resulting Qt libs don't depend on container-only system .so files
+# (libdouble-conversion, pcre2, harfbuzz, freetype, png, jpeg, zlib). This keeps the
+# standalone wheel self-contained on a minimal target.
 "$SRC/configure" \
     -prefix "$PREFIX" \
     -release \
@@ -32,6 +36,13 @@ echo ">> configuring qtbase (march=${MARCH}) -> ${PREFIX}"
     -nomake examples -nomake tests \
     -no-warnings-are-errors \
     -xcb \
+    -qt-doubleconversion \
+    -qt-pcre \
+    -qt-harfbuzz \
+    -qt-freetype \
+    -qt-libpng \
+    -qt-libjpeg \
+    -qt-zlib \
     -- -DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
 
 echo ">> verifying xcb platform + CPU baseline in configure summary"
