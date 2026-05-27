@@ -1,0 +1,8 @@
+# Heavy build artifacts and sources — not tracked.
+work/
+dist/
+*.whl
+*.core
+core.*
+__pycache__/
+*.pyc
