@@ -94,3 +94,26 @@ flags matter. We build with `-march=btver1` inside an Ubuntu 24.04 container tha
 matches the target's OS, glibc, gcc (13.3) and Python (3.12), so the resulting
 `.so`/wheels link and run cleanly on the Bobcat (and on any newer x86-64, since
 btver1 is a subset).
+
+## Build & effort reference
+
+For community reference — this whole diagnosis, build, and deployment was done with
+**Claude Code (Claude Opus 4.7)**.
+
+Reproducible compile time on a **20-core x86-64 host** (Ubuntu 24.04):
+
+| Step | Time |
+| --- | --- |
+| qtbase 6.11.1 (`-march=btver1`) | ~4m53s |
+| PySide6 + shiboken6 (Core/Gui/Widgets) | ~2–3m |
+| numpy 2.4.6 (from source) | ~3m |
+| One-time: Docker builder image (`apt build-dep qt6-base`) | ~5–8m |
+| Source clones (qtbase ~414 MB, pyside-setup ~71 MB) | network-bound |
+
+A clean from-scratch build is **~20–25 min** end-to-end.
+
+* **Session wall-clock** (initial "illegal instruction" diagnosis → working,
+  verified deploy on the target, including several debugging iterations): **≈ 2 hours**
+  (approximate).
+* **Token usage:** _(not self-measurable from inside the session — fill in from
+  Claude Code's `/cost`):_ `<TODO: tokens from /cost>`
